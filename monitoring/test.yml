@@ -1,0 +1,46 @@
+rule_files: [rules.yml]
+evaluation_interval: 5s
+tests:
+  - interval: 5s
+    input_series:
+      - series: 'lab_decisions_total{scenario="restricted",outcome="retry"}'
+        values: '0+375x36'
+      - series: 'lab_decisions_total{scenario="restricted",outcome="publicCache"}'
+        values: '0+125x36'
+      - series: 'lab_decisions_total{scenario="outage",outcome="retry"}'
+        values: '0+75x36'
+      - series: 'lab_decisions_total{scenario="outage",outcome="model"}'
+        values: '0+425x36'
+    alert_rule_test:
+      - eval_time: 30s
+        alertname: SimulatedCapacityShortfall
+        exp_alerts: []
+      - eval_time: 2m
+        alertname: SimulatedCapacityShortfall
+        exp_alerts:
+          - exp_labels: {severity: demo, scenario: restricted}
+            exp_annotations:
+              summary: Synthetic retries exceed 20% for restricted. See docs/runbook.md.
+  - interval: 5s
+    input_series:
+      - series: 'up{job="failover-lab"}'
+        values: '0x10 1x10'
+    alert_rule_test:
+      - eval_time: 40s
+        alertname: LabTargetDown
+        exp_alerts:
+          - exp_labels: {severity: warning, job: failover-lab}
+            exp_annotations:
+              summary: Prometheus cannot reach the lab. Check the target and /livez.
+      - eval_time: 80s
+        alertname: LabTargetDown
+        exp_alerts: []
+  - interval: 5s
+    input_series: []
+    alert_rule_test:
+      - eval_time: 45s
+        alertname: LabTargetDown
+        exp_alerts:
+          - exp_labels: {severity: warning, job: failover-lab}
+            exp_annotations:
+              summary: Prometheus cannot reach the lab. Check the target and /livez.

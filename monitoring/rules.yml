@@ -1,0 +1,21 @@
+groups:
+  - name: failover-lab
+    rules:
+      - record: lab:retry_fraction:rate2m
+        expr: |
+          sum by (scenario) (rate(lab_decisions_total{outcome="retry"}[2m]))
+          / sum by (scenario) (rate(lab_decisions_total[2m]))
+      - alert: LabTargetDown
+        expr: up{job="failover-lab"} == 0 or absent(up{job="failover-lab"})
+        for: 30s
+        labels: {severity: warning}
+        annotations:
+          summary: "Prometheus cannot reach the lab. Check the target and /livez."
+      - alert: SimulatedCapacityShortfall
+        expr: |
+          lab:retry_fraction:rate2m > 0.20
+          and on (scenario) sum by (scenario) (increase(lab_decisions_total[2m])) >= 500
+        for: 1m
+        labels: {severity: demo}
+        annotations:
+          summary: "Synthetic retries exceed 20% for {{ $labels.scenario }}. See docs/runbook.md."
