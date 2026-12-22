@@ -1,0 +1,8 @@
+.env*
+node_modules/
+coverage/
+*.log
+*.pem
+*.key
+kubeconfig*
+.DS_Store

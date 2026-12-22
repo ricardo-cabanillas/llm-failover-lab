@@ -1,0 +1,17 @@
+services:
+  lab:
+    build: .
+    image: llm-failover-lab:local
+    ports: ["127.0.0.1:8080:8080"]
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    stop_grace_period: 20s
+  prometheus:
+    image: prom/prometheus:v3.5.0@sha256:63805ebb8d2b3920190daf1cb14a60871b16fd38bed42b857a3182bc621f4996
+    depends_on:
+      lab:
+        condition: service_healthy
+    ports: ["127.0.0.1:9090:9090"]
+    volumes:
+      - ./monitoring:/etc/prometheus:ro
