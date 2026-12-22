@@ -1,0 +1,48 @@
+{
+  "start_utc": "2026-12-22T10:27:45.767000+00:00",
+  "events_ms": {
+    "start": 0,
+    "delete_one": 15154,
+    "rollout_ready": 21354,
+    "scale_zero": 33357,
+    "zero_confirmed": 37391,
+    "restore": 43396,
+    "both_available": 53050,
+    "end": 100044
+  },
+  "phases": {
+    "start": {
+      "requests": 303,
+      "failures": 0,
+      "success_p95_ms": 0.762
+    },
+    "delete_one": {
+      "requests": 364,
+      "failures": 0,
+      "success_p95_ms": 0.829
+    },
+    "scale_zero": {
+      "requests": 182,
+      "failures": 179,
+      "success_p95_ms": 0.634
+    },
+    "restore": {
+      "requests": 212,
+      "failures": 113,
+      "success_p95_ms": 0.742
+    },
+    "both_available": {
+      "requests": 939,
+      "failures": 0,
+      "success_p95_ms": 0.693
+    }
+  },
+  "total": {
+    "requests": 2000,
+    "failures": 292,
+    "success_p95_ms": 0.744
+  },
+  "first_failure_to_first_restored_200_ms": 14600,
+  "restore_command_to_first_200_ms": 4736,
+  "restore_command_to_rollout_ms": 9654
+}
