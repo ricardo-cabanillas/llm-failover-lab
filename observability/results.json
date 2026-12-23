@@ -1,0 +1,31 @@
+{
+  "samples": 80,
+  "min_ready": 2,
+  "elapsed_fault_ms": 30073,
+  "phases": {
+    "baseline": {
+      "n": 645,
+      "errors": 0,
+      "p95_ms": 17.2
+    },
+    "fault": {
+      "n": 602,
+      "errors": 602,
+      "p95_ms": 352.1
+    },
+    "recovery": {
+      "n": 554,
+      "errors": 0,
+      "p95_ms": 16.9
+    }
+  },
+  "total": {
+    "n": 1801,
+    "errors": 602,
+    "p95_ms": 351.8
+  },
+  "page_s": 13.64,
+  "resolved_s": 15.58,
+  "peak_burn": 1000.0,
+  "correlated_trace": "6e5951b26ea4085eb3934d0d5cb93e17"
+}

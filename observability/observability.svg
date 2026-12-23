@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 1370" width="1440" height="1370" font-family="Segoe UI,Arial,sans-serif">
+<rect x="0" y="0" width="1440" height="1370" rx="0" fill="#f3f7fa"/>
+<rect x="0" y="0" width="1440" height="255" rx="0" fill="#102940"/>
+<text x="64" y="64" font-size="24" fill="#82ead7" font-weight="700" text-anchor="start">RICARDO CABANILLAS     /     SRE     +     OBSERVABILITY</text>
+<text x="64" y="151" font-size="72" fill="white" font-weight="700" text-anchor="start">Two ready pods. A failing service.</text>
+<text x="66" y="215" font-size="36" fill="#d3e4f1" font-weight="500" text-anchor="start">A controlled dependency failure on local Kubernetes</text>
+<rect x="64" y="304" width="291" height="118" rx="16" fill="white"/>
+<text x="209.5" y="353" font-size="32" fill="#102940" font-weight="700" text-anchor="middle">k6 load</text>
+<text x="209.5" y="394" font-size="25" fill="#102940" font-weight="500" text-anchor="middle">20 requests/s</text>
+<path d="M355 363 L470 363" stroke="#506982" stroke-width="4" fill="none"/>
+<path d="M470 363l-15 -9v18z" fill="#506982"/>
+<rect x="470" y="304" width="455" height="118" rx="16" fill="#d4f3ee"/>
+<text x="697.5" y="353" font-size="32" fill="#006b61" font-weight="700" text-anchor="middle">Support API</text>
+<text x="697.5" y="394" font-size="25" fill="#006b61" font-weight="500" text-anchor="middle">2/2 ready at every sample</text>
+<path d="M925 363 L1030 363" stroke="#506982" stroke-width="4" fill="none"/>
+<path d="M1030 363l-15 -9v18z" fill="#506982"/>
+<rect x="1030" y="304" width="346" height="118" rx="16" fill="#ffe5da"/>
+<text x="1203.0" y="353" font-size="32" fill="#b53e21" font-weight="700" text-anchor="middle">Mock provider</text>
+<text x="1203.0" y="394" font-size="25" fill="#b53e21" font-weight="500" text-anchor="middle">350 ms delay + 503</text>
+<path d="M697 422 L697 496" stroke="#506982" stroke-width="4" fill="none"/>
+<path d="M697 496l-9 -15h18z" fill="#506982"/>
+<text x="714" y="469" font-size="22" fill="#506982" font-weight="500" text-anchor="start">OTLP / HTTP</text>
+<rect x="470" y="496" width="455" height="118" rx="16" fill="#102940"/>
+<text x="697.5" y="545" font-size="32" fill="white" font-weight="700" text-anchor="middle">OpenTelemetry</text>
+<text x="697.5" y="586" font-size="25" fill="white" font-weight="500" text-anchor="middle">Collector</text>
+<path d="M697 614 L697 650" stroke="#506982" stroke-width="4" fill="none"/>
+<path d="M252 650 L1188 650" stroke="#506982" stroke-width="4" fill="none"/>
+<path d="M252 650 L252 692" stroke="#506982" stroke-width="4" fill="none"/>
+<path d="M252 692l-9 -15h18z" fill="#506982"/>
+<rect x="71" y="692" width="362" height="118" rx="16" fill="white"/>
+<text x="252.0" y="741" font-size="32" fill="#102940" font-weight="700" text-anchor="middle">Prometheus</text>
+<text x="252.0" y="782" font-size="25" fill="#102940" font-weight="500" text-anchor="middle">Error budget burn</text>
+<path d="M697 650 L697 692" stroke="#506982" stroke-width="4" fill="none"/>
+<path d="M697 692l-9 -15h18z" fill="#506982"/>
+<rect x="516" y="692" width="362" height="118" rx="16" fill="white"/>
+<text x="697.0" y="741" font-size="32" fill="#102940" font-weight="700" text-anchor="middle">Loki</text>
+<text x="697.0" y="782" font-size="25" fill="#102940" font-weight="500" text-anchor="middle">Failure logs</text>
+<path d="M1188 650 L1188 692" stroke="#506982" stroke-width="4" fill="none"/>
+<path d="M1188 692l-9 -15h18z" fill="#506982"/>
+<rect x="1007" y="692" width="362" height="118" rx="16" fill="white"/>
+<text x="1188.0" y="741" font-size="32" fill="#102940" font-weight="700" text-anchor="middle">Tempo</text>
+<text x="1188.0" y="782" font-size="25" fill="#102940" font-weight="500" text-anchor="middle">Request spans</text>
+<path d="M252 810 L252 864" stroke="#506982" stroke-width="4" fill="none"/>
+<path d="M252 864l-9 -15h18z" fill="#506982"/>
+<rect x="64" y="864" width="376" height="118" rx="16" fill="white"/>
+<text x="252.0" y="913" font-size="32" fill="#102940" font-weight="700" text-anchor="middle">Alertmanager</text>
+<text x="252.0" y="954" font-size="25" fill="#102940" font-weight="500" text-anchor="middle">Local webhook</text>
+<path d="M697 810 L697 864" stroke="#506982" stroke-width="4" fill="none"/>
+<path d="M697 864l-9 -15h18z" fill="#506982"/>
+<path d="M1188 810 L1188 864" stroke="#506982" stroke-width="4" fill="none"/>
+<path d="M1188 864l-9 -15h18z" fill="#506982"/>
+<path d="M433 765 L474 765" stroke="#506982" stroke-width="4" fill="none"/>
+<path d="M474 765 L474 920" stroke="#506982" stroke-width="4" fill="none"/>
+<path d="M474 920 L516 920" stroke="#506982" stroke-width="4" fill="none"/>
+<path d="M516 920l-15 -9v18z" fill="#506982"/>
+<rect x="516" y="864" width="860" height="118" rx="16" fill="#e0eafa"/>
+<text x="946.0" y="913" font-size="32" fill="#102940" font-weight="700" text-anchor="middle">Grafana</text>
+<text x="946.0" y="954" font-size="25" fill="#102940" font-weight="500" text-anchor="middle">Request rate, alerts and log-to-trace lookup</text>
+<text x="64" y="1053" font-size="26" fill="#006b61" font-weight="700" text-anchor="start">HTTP RESULTS   /   90 SECONDS</text>
+<text x="64" y="1114" font-size="31" fill="#102940" font-weight="600" text-anchor="start">Baseline</text>
+<text x="64" y="1182" font-size="47" fill="#102940" font-weight="700" text-anchor="start">0 / 645 failed</text>
+<text x="64" y="1230" font-size="29" fill="#506982" font-weight="500" text-anchor="start">p95   17.2 ms</text>
+<text x="510" y="1114" font-size="31" fill="#b53e21" font-weight="600" text-anchor="start">Fault window</text>
+<text x="510" y="1182" font-size="47" fill="#b53e21" font-weight="700" text-anchor="start">602 / 602 failed</text>
+<text x="510" y="1230" font-size="29" fill="#506982" font-weight="500" text-anchor="start">p95   352.1 ms</text>
+<text x="956" y="1114" font-size="31" fill="#102940" font-weight="600" text-anchor="start">Recovery</text>
+<text x="956" y="1182" font-size="47" fill="#102940" font-weight="700" text-anchor="start">0 / 554 failed</text>
+<text x="956" y="1230" font-size="29" fill="#506982" font-weight="500" text-anchor="start">p95   16.9 ms</text>
+<rect x="0" y="1279" width="1440" height="91" rx="0" fill="#102940"/>
+<text x="64" y="1336" font-size="32" fill="#94f3df" font-weight="600" text-anchor="start">Alert delivered in 13.64 s     /     Resolved 15.58 s after fault removal</text>
+</svg>

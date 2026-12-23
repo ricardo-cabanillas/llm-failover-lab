@@ -1,0 +1,11 @@
+route:
+  receiver: local
+  group_by: [service, severity]
+  group_wait: 2s
+  group_interval: 4s
+  repeat_interval: 30m
+receivers:
+  - name: local
+    webhook_configs:
+      - url: http://rc-fixture:8090/notify
+        send_resolved: true

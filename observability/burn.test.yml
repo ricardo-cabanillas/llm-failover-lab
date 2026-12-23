@@ -1,0 +1,29 @@
+rule_files: [burn.yml]
+evaluation_interval: 2s
+tests:
+  - interval: 2s
+    input_series:
+      - series: 'support_requests_total{instance="a",outcome="ok"}'
+        values: '0+40x30 1200+0x15 1240+40x15'
+      - series: 'support_requests_total{instance="b",outcome="ok"}'
+        values: '0+0x61'
+      - series: 'support_requests_total{instance="a",outcome="failed"}'
+        values: '0+0x30 40+40x15 640+0x14'
+    alert_rule_test:
+      - {eval_time: 58s, alertname: SupportFastBurn, exp_alerts: []}
+      - eval_time: 80s
+        alertname: SupportFastBurn
+        exp_alerts:
+          - exp_labels: {service: support, severity: page}
+            exp_annotations: {summary: Support requests are failing across both windows}
+      - {eval_time: 120s, alertname: SupportFastBurn, exp_alerts: []}
+  - interval: 2s
+    input_series:
+      - series: 'support_requests_total{instance="a",outcome="failed"}'
+        values: '0+1x40'
+    alert_rule_test:
+      - {eval_time: 60s, alertname: SupportFastBurn, exp_alerts: []}
+      - eval_time: 60s
+        alertname: SupportTelemetryMissing
+        exp_alerts:
+          - exp_labels: {service: support, severity: warning}

@@ -1,0 +1,17 @@
+groups:
+  - name: support
+    rules:
+      - record: support:burn15s
+        expr: sum(rate(support_requests_total{outcome="failed"}[15s])) / sum(rate(support_requests_total[15s])) / 0.001
+      - record: support:burn60s
+        expr: sum(rate(support_requests_total{outcome="failed"}[60s])) / sum(rate(support_requests_total[60s])) / 0.001
+      - alert: SupportFastBurn
+        expr: support:burn15s > 14.4 and support:burn60s > 14.4 and sum(increase(support_requests_total[15s])) >= 50
+        for: 6s
+        labels: {service: support, severity: page}
+        annotations:
+          summary: Support requests are failing across both windows
+      - alert: SupportTelemetryMissing
+        expr: (count(support_requests_total{outcome="ok"}) or vector(0)) < 2
+        for: 20s
+        labels: {service: support, severity: warning}
