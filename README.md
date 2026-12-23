@@ -10,6 +10,8 @@ This executable capacity model separates approved FAQ hits, eligible model traff
 
 ## Failure rehearsal
 
+[When readiness misses an outage](observability/README.md) follows a failed HTTP request from a Kubernetes load test through Prometheus, Alertmanager, Loki and Tempo. Includes a Grafana dashboard, reproducible fault injection and a recovery runbook.
+
 [Hardened Kubernetes run](docs/hardened/report.md) · [Vault token rotation](docs/rotation.md)
 
 [Original run](docs/results.md) · [Reproduce with kind, k6 and Grafana](docs/rehearsal.md) · [Dashboard JSON](monitoring/lab.json)

@@ -8,7 +8,7 @@ const scenarios = {
   recovered: { capacity: 100, permitted: true }
 }
 
-export function createLab(log = console.log) {
+export function createLab(log = console.log, answer) {
   let ready = true
   const totals = new Map(Object.keys(scenarios).map(name =>
     [name, { publicCache: 0, model: 0, retry: 0 }]))
@@ -47,6 +47,7 @@ export function createLab(log = console.log) {
     if (req.url === '/livez') return send(200, {live:true})
     if (req.url === '/readyz') return send(ready ? 200 : 503, {ready})
     if (req.url === '/metrics') return send(200, metrics(), 'text/plain; version=0.0.4; charset=utf-8')
+    if (answer && req.url === '/v1/answer' && ready) return answer(res)
     const scenario = /^\/v1\/scenarios\/([a-z]+)$/.exec(req.url)?.[1]
     if (!totals.has(scenario)) {
       invalid++
